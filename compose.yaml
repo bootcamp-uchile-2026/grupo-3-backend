@@ -4,7 +4,7 @@ services:
     image: ${DOCKER_IMAGE:-petlove-api}:${APP_VERSION:-0.3.0}
     container_name: petlove-api
     ports:
-      - "${API_PORT:-3000}:3000"
+      - "${API_PORT:-443}:3000"
     environment:
       PORT: 3000
       NODE_ENV: production
@@ -14,8 +14,10 @@ services:
       DB_USER: ${MYSQL_USER}
       DB_PASSWORD: ${MYSQL_PASSWORD}
       JWT_SECRET: ${JWT_SECRET:?Falta JWT_SECRET en el .env}
+      TLS_DOMAIN: ${DOMAIN:-}
     volumes:
       - uploads-data:/app/uploads
+      - certificates:/etc/letsencrypt:ro
     depends_on:
       db:
         condition: service_healthy
