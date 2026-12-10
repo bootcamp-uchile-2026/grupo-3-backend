@@ -2,7 +2,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-const root = '/var/www/certbot';
+const root = '/var/www/certbot/.well-known/acme-challenge';
 const prefix = '/.well-known/acme-challenge/';
 
 createServer(async (req, res) => {
