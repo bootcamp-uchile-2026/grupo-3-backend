@@ -37,7 +37,27 @@ services:
       timeout: 5s
       retries: 10
     restart: unless-stopped
+  
+  acme:
+    image: node:24-alpine
+    container_name: petlove-acme
+    command: node /app/server.mjs
+    ports:
+      - "80:80"
+    volumes:
+      - ./acme/server.mjs:/app/server.mjs:ro
+      - challenges:/var/www/certbot:ro
+    restart: unless-stopped
+
+  certbot:
+    image: certbot/certbot:latest
+    profiles: ["certbot"]
+    volumes:
+      - certificates:/etc/letsencrypt
+      - challenges:/var/www/certbot
 
 volumes:
   mysql-data:
   uploads-data:
+  certificates:
+  challenges:
